@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customers</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <%- include("_header.ejs") %>
+  <main class="container">
+    <h2>Customers</h2>
+
+    <!-- Add Customer Form -->
+    <form action="/customers/add" method="POST">
+      <label for="full_name">Full Name</label><br>
+      <input type="text" name="full_name" required><br>
+
+      <label for="phone">Phone</label><br>
+      <input type="text" name="phone" required><br>
+
+      <label for="email">Email</label><br>
+      <input type="email" name="email" required><br>
+
+      <label for="password">Password</label><br>
+      <input type="password" name="password" required><br>
+
+      <button type="submit">Add Customer</button>
+    </form>
+
+    <hr>
+
+    <!-- Customers Table -->
+    <table border="1" cellpadding="5">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% customers.forEach(c => { %>
+          <tr>
+            <td><%= c.customer_id %></td>
+            <td><%= c.full_name %></td>
+            <td><%= c.phone %></td>
+            <td><%= c.email %></td>
+            <td>
+              <form action="/customers/delete/<%= c.customer_id %>" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+              </form>
+              <a href="/customers/edit/<%= c.customer_id %>">Edit</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <%- include("_footer.ejs") %>
+</body>
+</html>

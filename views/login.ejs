@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Parking Lot System</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <%- include("_header.ejs") %>
+
+  <main>
+    <h1>Login</h1>
+
+    <% if (typeof message !== "undefined" && message) { %>
+      <p style="color: red;"><%= message %></p>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <div>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div>
+        <button type="submit">Login</button>
+      </div>
+    </form>
+
+    <p>Don't have an account? <a href="/register">Register here</a></p>
+  </main>
+
+  <%- include("_footer.ejs") %>
+</body>
+</html>

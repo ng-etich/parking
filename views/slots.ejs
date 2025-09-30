@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking Slots - Parking System</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <%- include("_header.ejs") %>
+
+  <main>
+    <h1>Manage Parking Slots</h1>
+
+    <!-- Add Slot Form -->
+    <section>
+      <h2>Add New Slot</h2>
+      <form action="/slots/add" method="POST">
+        <div>
+          <label for="slot_number">Slot Number:</label><br>
+          <input type="text" id="slot_number" name="slot_number" required>
+        </div>
+
+        <div>
+          <label for="status">Status:</label><br>
+          <select id="status" name="status" required>
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Reserved">Reserved</option>
+            <option value="Disabled">Disabled</option>
+          </select>
+        </div>
+
+        <button type="submit">Add Slot</button>
+      </form>
+    </section>
+
+    <!-- Slot List -->
+    <section>
+      <h2>Parking Slots</h2>
+      <% if (slots && slots.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Slot Number</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% slots.forEach(s => { %>
+              <tr>
+                <td><%= s.slot_number %></td>
+                <td><%= s.status %></td>
+                <td>
+                  <!-- Update Status -->
+                  <form action="/slots/update/<%= s.slot_id %>" method="POST" style="display:inline;">
+                    <select name="status">
+                      <option value="Available" <%= s.status === 'Available' ? 'selected' : '' %>>Available</option>
+                      <option value="Occupied" <%= s.status === 'Occupied' ? 'selected' : '' %>>Occupied</option>
+                      <option value="Reserved" <%= s.status === 'Reserved' ? 'selected' : '' %>>Reserved</option>
+                      <option value="Disabled" <%= s.status === 'Disabled' ? 'selected' : '' %>>Disabled</option>
+                    </select>
+                    <button type="submit">Update</button>
+                  </form>
+
+                  <!-- Delete Slot -->
+                  <form action="/slots/delete/<%= s.slot_id %>" method="POST" style="display:inline;">
+                    <button type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No slots found. Add one above.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("_footer.ejs") %>
+</body>
+</html>

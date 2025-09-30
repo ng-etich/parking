@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Lot System</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <%- include("_header.ejs") %>
+  <header>
+    <h1>Welcome to Parking Lot Management System</h1>
+    <nav>
+      <a href="/login">Login</a> |
+      <a href="/register">Register</a> |
+      <a href="/dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Smart Parking, Easy Management</h2>
+    <p>
+      Manage parking slots, reservations, payments, and monthly passes all in one place.
+    </p>
+    <div>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    </div>
+  </main>
+
+<%- include("_footer.ejs") %>
+</body>
+</html>

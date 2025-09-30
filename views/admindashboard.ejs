@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking System Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <%- include("_dashheader.ejs") %>
+
+
+      
+
+  <main class="dashboard-container">
+    <%- include("_dashnav.ejs")%>
+    <h1>Parking Management Dashboard</h1>
+
+    <!-- Statistics Cards -->
+    <section class="stats-grid">
+      <div class="card">
+        <h2>Total Customers</h2>
+        <p><%= stats.totalCustomers %></p>
+      </div>
+
+      <div class="card">
+        <h2>Total Vehicles</h2>
+        <p><%= stats.totalVehicles %></p>
+      </div>
+
+      <div class="card">
+        <h2>Available Slots</h2>
+        <p><%= stats.availableSlots %></p>
+      </div>
+
+      <div class="card">
+        <h2>Occupied Slots</h2>
+        <p><%= stats.occupiedSlots %></p>
+      </div>
+
+      <div class="card">
+        <h2>Active Sessions</h2>
+        <p><%= stats.activeSessions %></p>
+      </div>
+
+      <div class="card">
+        <h2>Revenue Today</h2>
+        <p>Ksh <%= stats.todayRevenue.toFixed(2) %></p>
+      </div>
+    </section>
+
+    <!-- Recent Parking Sessions -->
+    <section class="recent-section">
+      <h2>Recent Parking Sessions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Slot</th>
+            <th>Entry Time</th>
+            <th>Exit Time</th>
+            <th>Total Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentSessions.forEach(session => { %>
+            <tr>
+              <td><%= session.license_plate %></td>
+              <td><%= session.slot_number %></td>
+              <td><%= session.entry_time %></td>
+              <td><%= session.exit_time || "In Progress" %></td>
+              <td>Ksh <%= session.total_fee.toFixed(2) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Upcoming Reservations -->
+    <section class="recent-section">
+      <h2>Upcoming Reservations</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Slot</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% reservations.forEach(r => { %>
+            <tr>
+              <td><%= r.customer_name %></td>
+              <td><%= r.license_plate %></td>
+              <td><%= r.slot_number %></td>
+              <td><%= r.start_time %></td>
+              <td><%= r.end_time %></td>
+              <td><%= r.status %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Active Monthly Passes -->
+    <section class="recent-section">
+      <h2>Active Monthly Passes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% monthlyPasses.forEach(pass => { %>
+            <tr>
+              <td><%= pass.customer_name %></td>
+              <td><%= pass.license_plate %></td>
+              <td><%= pass.start_date %></td>
+              <td><%= pass.end_date %></td>
+              <td><%= pass.status %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <%- include("_footer.ejs") %>
+</body>
+</html>

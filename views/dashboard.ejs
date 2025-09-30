@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- Header -->
+  <%- include("_header.ejs") %>
+
+  <main class="dashboard-container">
+    <h2>Welcome, <%= user.username %> 👋</h2>
+    <p class="subtitle">Here’s an overview of your parking system.</p>
+
+    <!-- Dashboard cards -->
+    <div class="cards-grid">
+      <a href="/customers" class="card">
+        <h3>👥 Customers</h3>
+        <p>Manage customer records</p>
+      </a>
+
+      <a href="/vehicles" class="card">
+        <h3>🚘 Vehicles</h3>
+        <p>View and manage vehicles</p>
+      </a>
+
+      <a href="/slots" class="card">
+        <h3>🅿️ Parking Slots</h3>
+        <p>Assign & monitor slots</p>
+      </a>
+
+      <a href="/sessions" class="card">
+        <h3>⏱️ Sessions</h3>
+        <p>Track active parking sessions</p>
+      </a>
+
+      <a href="/reservations" class="card">
+        <h3>📅 Reservations</h3>
+        <p>Manage bookings</p>
+      </a>
+
+      <a href="/payments" class="card">
+        <h3>💳 Payments</h3>
+        <p>View payment records</p>
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <%- include("_footer.ejs") %>
+</body>
+</html>

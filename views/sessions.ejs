@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking Sessions - Parking System</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <%- include("_header.ejs") %>
+
+  <main>
+    <h1>Parking Sessions</h1>
+
+    <!-- Start New Session -->
+    <section>
+      <h2>Start New Session</h2>
+      <form action="/sessions/start" method="POST">
+        <div>
+          <label for="vehicle_id">Select Vehicle:</label><br>
+          <select name="vehicle_id" id="vehicle_id" required>
+            <% if (vehicles && vehicles.length > 0) { %>
+              <% vehicles.forEach(v => { %>
+                <option value="<%= v.vehicle_id %>"><%= v.license_plate %> - <%= v.customer_name %></option>
+              <% }) %>
+            <% } else { %>
+              <option disabled>No vehicles available</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div>
+          <label for="slot_id">Select Slot:</label><br>
+          <select name="slot_id" id="slot_id" required>
+            <% if (availableSlots && availableSlots.length > 0) { %>
+              <% availableSlots.forEach(s => { %>
+                <option value="<%= s.slot_id %>">Slot <%= s.slot_number %></option>
+              <% }) %>
+            <% } else { %>
+              <option disabled>No slots available</option>
+            <% } %>
+          </select>
+        </div>
+
+        <button type="submit">Start Session</button>
+      </form>
+    </section>
+
+    <!-- Active Sessions -->
+    <section>
+      <h2>Active Sessions</h2>
+      <% if (activeSessions && activeSessions.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Slot</th>
+              <th>Entry Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% activeSessions.forEach(s => { %>
+              <tr>
+                <td><%= s.license_plate %></td>
+                <td><%= s.slot_number %></td>
+                <td><%= s.entry_time %></td>
+                <td>
+                  <form action="/sessions/end/<%= s.session_id %>" method="POST" style="display:inline;">
+                    <button type="submit">End Session</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No active sessions.</p>
+      <% } %>
+    </section>
+
+    <!-- Completed Sessions -->
+    <section>
+      <h2>Completed Sessions</h2>
+      <% if (completedSessions && completedSessions.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Slot</th>
+              <th>Entry Time</th>
+              <th>Exit Time</th>
+              <th>Total Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% completedSessions.forEach(s => { %>
+              <tr>
+                <td><%= s.license_plate %></td>
+                <td><%= s.slot_number %></td>
+                <td><%= s.entry_time %></td>
+                <td><%= s.exit_time %></td>
+                <td>Ksh <%= s.total_fee.toFixed(2) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No completed sessions yet.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("_footer.ejs") %>
+</body>
+</html>

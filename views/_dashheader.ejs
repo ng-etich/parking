@@ -1,0 +1,28 @@
+<header class="dash-header">
+  <div class="logo">
+    <h2>🚗 Parking System</h2>
+  </div>
+
+  <nav class="nav-links">
+    <ul>
+      <li><a href="/dashboard">Dashboard</a></li>
+      <li><a href="/customers">Customers</a></li>
+      <li><a href="/vehicles">Vehicles</a></li>
+      <li><a href="/slots">Parking Slots</a></li>
+      <li><a href="/sessions">Sessions</a></li>
+      <li><a href="/reservations">Reservations</a></li>
+      <li><a href="/passes">Monthly Passes</a></li>
+      <li><a href="/payments">Payments</a></li>
+      <li><a href="/admins">Admins</a></li>
+    </ul>
+  </nav>
+
+  <div class="user-section">
+    <span>👤 <%= user ? user.username : "Guest" %></span>
+    <% if (user) { %>
+      <a href="/logout" class="logout-btn">Logout</a>
+    <% } else { %>
+      <a href="/login" class="login-btn">Login</a>
+    <% } %>
+  </div>
+</header>

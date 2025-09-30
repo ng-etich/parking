@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicles - Parking Lot System</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <%- include("_header.ejs") %>
+
+  <main>
+    <h1>Manage Vehicles</h1>
+
+    <!-- Add Vehicle Form -->
+    <section>
+      <h2>Add a Vehicle</h2>
+      <form action="/vehicles/add" method="POST">
+        <div>
+          <label for="license_plate">License Plate:</label><br>
+          <input type="text" id="license_plate" name="license_plate" required>
+        </div>
+
+        <div>
+          <label for="type">Type:</label><br>
+          <select id="type" name="type" required>
+            <option value="Car">Car</option>
+            <option value="Motorcycle">Motorcycle</option>
+            <option value="Truck">Truck</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <button type="submit">Add Vehicle</button>
+      </form>
+    </section>
+
+    <!-- Vehicle List -->
+    <section>
+      <h2>Your Vehicles</h2>
+      <% if (vehicles && vehicles.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>License Plate</th>
+              <th>Type</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% vehicles.forEach(v => { %>
+              <tr>
+                <td><%= v.license_plate %></td>
+                <td><%= v.type %></td>
+                <td>
+                  <form action="/vehicles/delete/<%= v.vehicle_id %>" method="POST" style="display:inline;">
+                    <button type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No vehicles found. Add one above.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("_footer.ejs") %>
+</body>
+</html>

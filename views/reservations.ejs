@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reservations - Parking System</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <%- include("_header.ejs") %>
+
+  <main>
+    <h1>Parking Reservations</h1>
+
+    <!-- Create New Reservation -->
+    <section>
+      <h2>Create New Reservation</h2>
+      <form action="/reservations/create" method="POST">
+        <div>
+          <label for="customer_id">Customer:</label><br>
+          <select name="customer_id" id="customer_id" required>
+            <% if (customers && customers.length > 0) { %>
+              <% customers.forEach(c => { %>
+                <option value="<%= c.customer_id %>"><%= c.full_name %></option>
+              <% }) %>
+            <% } else { %>
+              <option disabled>No customers available</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div>
+          <label for="vehicle_id">Vehicle:</label><br>
+          <select name="vehicle_id" id="vehicle_id" required>
+            <% if (vehicles && vehicles.length > 0) { %>
+              <% vehicles.forEach(v => { %>
+                <option value="<%= v.vehicle_id %>"><%= v.license_plate %></option>
+              <% }) %>
+            <% } else { %>
+              <option disabled>No vehicles available</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div>
+          <label for="slot_id">Parking Slot:</label><br>
+          <select name="slot_id" id="slot_id" required>
+            <% if (slots && slots.length > 0) { %>
+              <% slots.forEach(s => { %>
+                <option value="<%= s.slot_id %>">Slot <%= s.slot_number %> - <%= s.slot_type %></option>
+              <% }) %>
+            <% } else { %>
+              <option disabled>No slots available</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div>
+          <label for="start_time">Start Time:</label><br>
+          <input type="datetime-local" name="start_time" id="start_time" required>
+        </div>
+
+        <div>
+          <label for="end_time">End Time:</label><br>
+          <input type="datetime-local" name="end_time" id="end_time" required>
+        </div>
+
+        <button type="submit">Create Reservation</button>
+      </form>
+    </section>
+
+    <!-- Upcoming Reservations -->
+    <section>
+      <h2>Upcoming Reservations</h2>
+      <% if (reservations && reservations.length > 0) { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Vehicle</th>
+              <th>Slot</th>
+              <th>Start Time</th>
+              <th>End Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% reservations.forEach(r => { %>
+              <tr>
+                <td><%= r.customer_name %></td>
+                <td><%= r.license_plate %></td>
+                <td>Slot <%= r.slot_number %></td>
+                <td><%= r.start_time %></td>
+                <td><%= r.end_time %></td>
+                <td><%= r.status %></td>
+                <td>
+                  <% if (r.status === 'Pending' || r.status === 'Confirmed') { %>
+                    <form action="/reservations/cancel/<%= r.reservation_id %>" method="POST" style="display:inline;">
+                      <button type="submit">Cancel</button>
+                    </form>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <p>No reservations available.</p>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("_footer.ejs") %>
+</body>
+</html>
